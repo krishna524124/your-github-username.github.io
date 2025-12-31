@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:#000;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* ===== CARD (PREMIUM) ===== */
+.card{
+  position: relative;
+  max-width: 440px;
+  padding: 60px 50px;
+  border-radius: 34px;
+  text-align: center;
+
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(24px);
+
+  border: 1px solid rgba(255,255,255,0.22);
+  box-shadow:
+    inset 0 0 40px rgba(255,255,255,0.06),
+    0 30px 90px rgba(0,0,0,0.9),
+    0 0 120px rgba(255,255,255,0.12);
+}
+
+/* soft highlight */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:34px;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.12),
+    rgba(255,255,255,0.03),
+    rgba(255,255,255,0)
+  );
+  pointer-events:none;
+}
+
+/* ===== TEXT ===== */
+.small{
+  letter-spacing:4px;
+  font-size:0.8rem;
+  text-transform:uppercase;
+  color:#aaa;
+  margin-bottom:14px;
+}
+
+h1{
+  font-size:2.2rem;
+  margin-bottom:22px;
+}
+
+p{
+  font-size:1.05rem;
+  line-height:1.7;
+  margin-bottom:16px;
+  color:#eee;
+}
+
+.timer{
+  font-size:2rem;
+  letter-spacing:3px;
+  margin:22px 0;
+}
+
+.signature{
+  margin-top:18px;
+  font-size:0.9rem;
+  color:#bbb;
+}
+
+.hidden{
+  display:none;
+}
+
+@media(max-width:480px){
+  .card{ padding:45px 30px; }
+  h1{ font-size:1.9rem; }
+  .timer{ font-size:1.6rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== BEFORE MIDNIGHT ===== -->
+<div id="countdownCard" class="card">
+  <div class="small">Almost Time</div>
+  <h1>Something special is waiting</h1>
+  <div id="timer" class="timer">00:00:00</div>
+  <p>Please open this at midnight 🌙</p>
+</div>
+
+<!-- ===== AFTER MIDNIGHT ===== -->
+<div id="messageCard" class="card hidden">
+  <div class="small">For Maniya Kanjwani</div>
+  <h1>Happy New Year 2026</h1>
+
+  <p>
+    You have a calm presence,<br>
+    and a voice that naturally brings comfort.
+  </p>
+
+  <p>
+    I admire how strongly you believe in God,<br>
+    and how quietly that faith guides you.
+  </p>
+
+  <p>
+    May this year bring peace,<br>
+    clarity, and blessings your heart deserves.
+  </p>
+
+  <div class="signature">
+    — From a friend who genuinely values you
+  </div>
+</div>
+
+<script>
+/* ===== TIME SETTINGS ===== */
+const target = new Date("2026-01-01T00:00:00");
+
+const timerEl = document.getElementById("timer");
+const countdownCard = document.getElementById("countdownCard");
+const messageCard = document.getElementById("messageCard");
+
+function updateTimer(){
+  const now = new Date();
+  const diff = target - now;
+
+  if(diff <= 0){
+    countdownCard.classList.add("hidden");
+    messageCard.classList.remove("hidden");
+    return;
+  }
+
+  const hrs = String(Math.floor(diff / 3600000)).padStart(2,"0");
+  const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2,"0");
+  const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2,"0");
+
+  timerEl.textContent = `${hrs}:${mins}:${secs}`;
+}
+
+updateTimer();
+setInterval(updateTimer,1000);
+</script>
+
+</body>
+</html>
